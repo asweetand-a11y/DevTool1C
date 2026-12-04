@@ -1,0 +1,81 @@
+# Сгенерированные файлы
+build/
+out/
+dist/
+media/webview/
+node_modules/
+AGENTS.md
+.cache-bsl/
+.cursor/
+.serena/
+.vscode/
+.cursorignore
+.vscodeignore
+# Исходники расширения хранятся локально
+/src/
+docs/
+scripts/
+
+
+# VS Code расширение
+*.vsix
+
+# Тесты
+.vscode-test/
+coverage/
+*.test.js
+*.test.js.map
+*.test.d.ts
+
+# Временные файлы
+*.log
+*.tmp
+*.cache
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.idea/
+.vscode/settings.json
+*.code-workspace
+
+# Локальные конфигурации
+.env
+.env.local
+.env.*.local
+
+# Source maps
+*.map
+
+# Документация (генерируемая)
+CHANGELOG.md
+
+# Package manager
+package-lock.json.bak
+yarn.lock
+pnpm-lock.yaml
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# Keep only release-facing files under version control in this checkout.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/oscript_modules/
+/oscript_modules/*
+!/oscript_modules/v8runner/
+/oscript_modules/v8runner/*
+!/oscript_modules/v8runner/epf/
+!/oscript_modules/v8runner/lib.config
+/oscript_modules/v8runner/src/
