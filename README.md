@@ -53,16 +53,12 @@
   - Задачи (workspace) — из tasks.json
   - Конфигурации запуска — env.json, launch.json
 
-
-
 ## Требования
 
 - Cursor IDE
 - Node.js версии 18.x или выше
 - OneScript (oscript) - для выполнения скриптов. Ссылка [https://oscript.io/](https://oscript.io/)
 - Обновить Windows powershell 7.0
-
-
 
 ## Установка
 
@@ -72,8 +68,6 @@
 2. Нажмите Ctrl+Shift+P - установка пакета vsix
 3. Выберите файл
 4. Закройте Cursor, откройте повторно
-
-
 
 ## Настройка
 
@@ -169,7 +163,6 @@
 
 Параметры настраиваются через **1c-dev-tools.debug.timings**:
 
-
 | Настройка                     | По умолчанию   | Описание                                                                                  |
 | ----------------------------- | -------------- | ----------------------------------------------------------------------------------------- |
 | varFetchDelayMs               | 50             | Задержка между retry при пустом ответе evalLocalVariables/evalExpr                        |
@@ -182,8 +175,13 @@
 | variablesRequestRetryDelaysMs | [50, 100, 150] | Retry при пустом ответе evalLocalVariables (мс)                                           |
 | pingDbgtgtIntervalMs          | 5000           | Минимальный интервал между pingDBGTGT по одной цели (мс). Снижает нагрузку на dbgs (rtgt) |
 
-
 **Примечание**: Локальные переменные не отображаются. Для просмотра переменных выберите необходимый кадр (процедура/функция) в дереве вызовов Call stack и добавьте переменную в панель Watch.
+
+### Отладка внешних обработок и отчётов
+
+Точки ставятся в модулях из `src/epf` и `src/erf` так же, как в конфигурации. Сервер отладки адресует внешний модуль по собранному файлу, поэтому рядом должен лежать `build/out/epf/<Имя>.epf` или `build/out/erf/<Имя>.erf` — его даёт команда **Собрать внешнюю обработку** / **Собрать внешний отчёт**. Имя файла совпадает с именем исходников (`src/epf/<Имя>.xml` и каталог `src/epf/<Имя>`).
+
+Если сборки нет, точка остаётся непроверенной и на сервер не отправляется. После сборки откройте обработку в предприятии: останов, шаги и переменные работают в исходном модуле. Поддерживается и выгрузка конфигуратора, и проект EDT (`ExternalDataProcessors` / `ExternalReports`).
 
 ### Отладка модулей расширений
 
@@ -195,11 +193,11 @@
 
 1. Остановитесь на точке в модуле BSL.
 2. MCP: `extension-1c-debug`:
-  - Запуск: `onec_debug_start` (конфигурация `type=onec` из `.vscode/launch.json`, параметр `configurationName` по желанию), `onec_debug_stop`.
-  - Точки останова: `onec_debug_set_breakpoint` с `path` (абсолютный или относительно workspace / `src/cf` / `src/cfe/<имя>`), `line` (с 1), для расширения — `extensionName`. Опция `replaceFile` снимает другие точки в этом файле. Точка ставится в редакторе Cursor; адаптер отправляет её в RDBG, как при клике в gutter.
-  - Чтение: `onec_debug_status` (в т.ч. список launch и текущие точки), `onec_debug_stack`, `onec_debug_variables`, `onec_debug_evaluate`.
-  - Шаги: `onec_debug_step_over` (F10), `onec_debug_step_into` (F11), `onec_debug_step_out` (Shift+F11), `onec_debug_continue` (F5). После шага возвращается обновлённый стек.
-  - Чат — в том же окне, что сессия `onec`. Типичный сценарий агента: `onec_debug_set_breakpoint` → `onec_debug_start` → дождаться останова (`onec_debug_stack`) → шаги и Watch. Сам пользовательский сценарий в клиенте 1С (кнопка, проведение документа) агент нажать не может — после старта отладки действие в Предприятии нужно выполнить вручную или дождаться автозапуска `launch`.
+   - Запуск: `onec_debug_start` (конфигурация `type=onec` из `.vscode/launch.json`, параметр `configurationName` по желанию), `onec_debug_stop`.
+   - Точки останова: `onec_debug_set_breakpoint` с `path` (абсолютный или относительно workspace / `src/cf` / `src/cfe/<имя>`), `line` (с 1), для расширения — `extensionName`. Опция `replaceFile` снимает другие точки в этом файле. Точка ставится в редакторе Cursor; адаптер отправляет её в RDBG, как при клике в gutter.
+   - Чтение: `onec_debug_status` (в т.ч. список launch и текущие точки), `onec_debug_stack`, `onec_debug_variables`, `onec_debug_evaluate`.
+   - Шаги: `onec_debug_step_over` (F10), `onec_debug_step_into` (F11), `onec_debug_step_out` (Shift+F11), `onec_debug_continue` (F5). После шага возвращается обновлённый стек.
+   - Чат — в том же окне, что сессия `onec`. Типичный сценарий агента: `onec_debug_set_breakpoint` → `onec_debug_start` → дождаться останова (`onec_debug_stack`) → шаги и Watch. Сам пользовательский сценарий в клиенте 1С (кнопка, проведение документа) агент нажать не может — после старта отладки действие в Предприятии нужно выполнить вручную или дождаться автозапуска `launch`.
 3. Снимок стека при каждом останове пишется в `%TEMP%/1c-dev-tools-debug-snapshot.json` (Windows: каталог временных файлов пользователя). Агент может прочитать этот файл, в том числе из другого чата на той же машине.
 4. Команда палитры **«1C: Скопировать стек отладки для агента»** (`1c-dev-tools.debug.copyAgentSnapshot`) копирует JSON стека в буфер — можно вставить в чат.
 
@@ -216,8 +214,8 @@ HTTP-сервер при активации расширения слушает 
 1. PlatformTools должно быть **включено в том же окне**, где работает Cline.
 2. В Cline: MCP Servers → Remote / HTTP, тип **Streamable HTTP**.
 3. Либо добавьте сервер в `cline_mcp_settings.json`:
-  - Cursor: `%APPDATA%\Cursor\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json`
-  - VS Code: `%APPDATA%\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json`
+   - Cursor: `%APPDATA%\Cursor\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json`
+   - VS Code: `%APPDATA%\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json`
 
 ```json
 {
@@ -268,8 +266,6 @@ HTTP-сервер при активации расширения слушает 
 
 Команды палитры: **«1C: Начать замер производительности»** и **«1C: Закончить замер производительности»**. Кнопки видны только при активной отладке типа `onec`.
 
-
-
 ## Структура проекта
 
 Расширение опирается на структуру каталогов проекта [vanessa-bootstrap]
@@ -292,8 +288,6 @@ project/
 └── packagedef              # Файл для активации расширения
 ```
 
-
-
 ## Важные нюансы
 
 - Все команды выполняются в терминале Cursor для видимости вывода
@@ -304,9 +298,7 @@ project/
 e:\DATA1C\BASE\src\cf\Catalogs\Подразделения\Ext\Predefined.xml
 e:\DATA1C\BASE\src\cf\Documents\Сборка\Ext\ObjectModule.bsl
 
-
-
 ## ВАЖНО
 
-- отладка протестирована для базы в файловом варианте на платформе 8.3.27
+- отладка протестирована для базы в файловом варианте на платформе 8.3.27 + 8.5
 
