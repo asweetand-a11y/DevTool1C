@@ -78,4 +78,5 @@ Desktop.ini
 /oscript_modules/v8runner/*
 !/oscript_modules/v8runner/epf/
 !/oscript_modules/v8runner/lib.config
-/oscript_modules/v8runner/src/
+!/oscript_modules/v8runner/src/
+!/oscript_modules/v8runner/src/**
