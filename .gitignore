@@ -80,3 +80,12 @@ Desktop.ini
 !/oscript_modules/v8runner/lib.config
 !/oscript_modules/v8runner/src/
 !/oscript_modules/v8runner/src/**
+
+# Иллюстрации для README
+!/resources/
+/resources/*
+!/resources/designer-menu.png
+!/resources/designer-status.png
+!/resources/diff-panel.png
+!/resources/diff-editor.png
+!/resources/diff-three-way.png
